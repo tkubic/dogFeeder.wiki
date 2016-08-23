@@ -12,3 +12,15 @@ will return something like:
     ID_SERIAL=FTDI_FT232R_USB_UART_A4007c4g
     ID_SERIAL_SHORT=A4007c4g
 
+then add a rule:
+    sudo nano /etc/udev/rules.d/99-usb-serial.rules
+
+add the following:
+    ACTION=="add",ENV{ID_BUS}=="usb",ENV{ID_SERIAL_SHORT}=="A4007c4g",SYMLINK+="dogFeeder"
+
+
+This blog post is also interesting. Discusses a lot more about udev:
+http://rolfblijleven.blogspot.nl/2015/02/howto-persistent-device-names-on.html
+
+
+
