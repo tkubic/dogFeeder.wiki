@@ -1,3 +1,5 @@
+# Setting static USB names using udev
+
 added udev rule to make arduino have persistant address every time.
 
 Notes summarized from:
