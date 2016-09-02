@@ -43,9 +43,20 @@ ID_SERIAL_SHORT=A4007c4g
 
 then add a rule to `sudo nano /etc/udev/rules.d/99-usb-serial.rules`
 
-add the following to the .rules file:
+add the following to the .rules file, you can replace "dogFeeder" with whatever you want:
 
 `ACTION=="add",ENV{ID_BUS}=="usb",ENV{ID_SERIAL_SHORT}=="A4007c4g",SYMLINK+="dogFeeder"`
+
+you may have to reload the rules with `sudo udevadm control --reload-rules`, and/or `sudo udevadm trigger`
+
+to check and see if it worked enter `ls -l /dev/ttyUSB0` to get something like
+
+`crw-rw---- 1 root dialout 188, 0 Sep  2 01:03 /dev/ttyUSB0`
+
+these results should look similar to when you enter `ls -l /dev/dogFeeder`
+
+`lrwxrwxrwx 1 root root 7 Sep  2 01:03 /dev/dogFeeder -> ttyUSB0`
+
 
 
 This blog post is also interesting. Discusses a lot more about udev:
